@@ -1,32 +1,70 @@
-# How to connect Pixieset to Claude Code, ChatGPT and any AI agent
+# Pixieset API integration and MCP server: connect Pixieset to ChatGPT, Claude and any AI agent
 
-**Yes, Claude, ChatGPT and other AI agents can work in your Pixieset account.** As of November 2026, Pixieset has no official app in ChatGPT and no official connector in Claude. Cotlet.dev connects your own signed-in Pixieset account to any AI agent, so you can ask in plain words and the AI delivers galleries, books sessions and follows up with clients for you.
+Pixieset API integration and MCP server, unofficial, by Cotlet. Your AI works in your own signed-in Pixieset account: client galleries, favorites, Studio Manager inquiries, sessions, invoices and contracts, on the same screens your login opens. No developer and no Pixieset API key needed. Cotlet is independent and is not affiliated with Pixieset.
 
-## What you can ask
+**Does Pixieset have an API or an MCP server?** Pixieset has no public API, no webhooks and no Zapier app (Zapier says "Pixieset has not yet built an integration", checked 22 Nov 2026). It has no MCP server and no ChatGPT or Claude app; its own AI culls and edits in its Photo Editor and writes alt text for its websites. Studio Manager exports contacts to CSV. Its built-in integrations include the Lightroom Classic plugin, Google Calendar, Stripe and PayPal.
 
-> Send the Martinez wedding gallery to Elena and set it to expire in 30 days.
+## What photographers ask their AI to do in Pixieset
 
-> Which sessions are booked next week? List the client, date, time and package.
+| Job | Ask your AI | Make it repeat |
+|---|---|---|
+| Favorites for Lightroom | "List the photos Anna marked as favorites, as file names ready to paste into Lightroom." | When a client finishes picking |
+| Gallery and link to the client | "Create a password-protected gallery for the Smith wedding, upload this folder and email Anna the link. Show me the email first." | After each shoot |
+| Galleries nobody opened | "Which galleries I delivered last month were never opened or downloaded?" | Monthly |
+| Galleries about to expire | "List galleries that expire in the next 14 days and draft an email to each client. Send nothing yet." | Weekly |
+| Unpaid invoices | "List unpaid and partly paid invoices and draft a reminder for each." | Weekly |
+| Bank transfers | "Anna and Ben paid their balances by bank transfer. Mark those invoices paid." | When money comes in |
+| Inquiry replies | "Draft replies to this week's new inquiries with my packages and open dates. Send nothing yet." | When inquiries come in |
+| Inquiries in a spreadsheet | "Add new Studio Manager inquiries to my Google Sheet." | Your own endpoint, called from Google Sheets or Zapier |
+| Mini sessions in bulk | "Create 40 galleries for Saturday's mini sessions, one per family, named from this list." | Per event |
+| Payments for your accountant | "Export this month's invoices and payments to a spreadsheet for my accountant." | Monthly |
+| Free up storage | "List galleries older than 2 years with their size so I can archive the ones I pick." | When storage runs out |
+| Leaving Pixieset | "Download all my galleries and photos before I move to another platform." | Once |
 
-> Book Jordan Lee for a 1-hour family session on Saturday at 10 am and send the contract and invoice.
+Your AI asks you before it sends, books or changes anything. Payments stay in your hands: Cotlet refuses payments.
 
-> Which galleries delivered in the last 14 days haven't been viewed yet? Draft a friendly reminder for each client.
+## Your own Pixieset API, built with Cotlet
 
-> List unpaid invoices over $500 and email those clients a payment reminder.
+Pixieset gives you no API and no Zapier app. With Cotlet you build your own: your AI does the job once in your Cloud Browser, you save it as an endpoint, and you call it from Google Sheets, Gmail, Zapier, Make, n8n, your own code.
+
+Examples you can build in a few minutes (none of them exists until you build it):
+
+| Endpoint you build | What it returns or does |
+|---|---|
+| `client-favorites` | file names of the photos a client marked as favorites |
+| `gallery-activity` | views, downloads and favorites for a gallery |
+| `new-inquiries` | inquiries since a date, with name, email, date wanted and message |
+| `expiring-galleries` | galleries that expire soon, with client and date |
+| `unpaid-invoices` | invoice, client, amount and due date for each open invoice |
+| `payments-for-month` | invoices and payments in a period, for your accountant |
+| `record-payment` | records a payment on the invoice you name, with the method (writes only after you allow it) |
+
+Call it with your Cotlet API key, JSON in and JSON out:
+
+```bash
+curl -X POST https://cotlet.dev/api/v1/custom/client-favorites \
+  -H "Authorization: Bearer $COTLET_API_KEY" -H "Content-Type: application/json" -d '{}'
+```
+
+Limits: one call runs up to 90 seconds, writes wait for your consent, payments are blocked. Start here: https://cotlet.dev/app/custom-api/new?app=pixieset
 
 ## Connect in 2 minutes
 
-Get your API key at https://cotlet.dev/app and export it as `COTLET_API_KEY`.
+Sign up at https://cotlet.dev, sign in to Pixieset once in your Cloud Browser, then add Cotlet to your AI.
+
+### Claude
+
+Settings → Connectors → Add custom connector, paste `https://cotlet.dev/mcp/v1` and sign in with Cotlet.dev.
+
+### ChatGPT
+
+Open Plugins in ChatGPT, choose Create as a plugin, paste `https://cotlet.dev/mcp/v1` and sign in with Cotlet.dev. No API key needed.
 
 ### Claude Code
 
 ```bash
 claude mcp add --transport http cotlet https://cotlet.dev/mcp/v1 --header "Authorization: Bearer $COTLET_API_KEY"
 ```
-
-### ChatGPT
-
-Settings → Apps → add connector URL `https://cotlet.dev/mcp/v1`, then sign in with Cotlet.dev. No API key needed.
 
 ### Cursor
 
@@ -83,113 +121,62 @@ python3 pixieset_agent.py tools     # list Cotlet.dev tools
 python3 pixieset_agent.py serve     # start the stdio MCP server (same as no argument)
 ```
 
-## Questions from Pixieset users
+## Questions from Pixieset photographers
+**Does Pixieset have an API or an API key?**
 
-**Does Pixieset have an API?**
+No. Pixieset has no public API, no API key and no webhooks (checked 22 Nov 2026). With Cotlet you build your own endpoints in your signed-in Pixieset account.
 
-You don't need one. Cotlet.dev works in your own signed-in Pixieset account, so your AI agent can deliver galleries, manage bookings and follow up with clients without a Pixieset API key.
+**Does Pixieset have a Zapier app?**
 
-**How do I connect Pixieset to ChatGPT?**
+No. Zapier says Pixieset has not built an integration. Build your own endpoints with Cotlet, for example `new-inquiries`, and call them from Zapier, Make or n8n.
 
-Add Cotlet.dev as an app in ChatGPT (Settings → Apps, connector URL `https://cotlet.dev/mcp/v1`), sign in to Pixieset once in your Cotlet.dev Cloud Browser, and ask ChatGPT in plain words. No code and no Pixieset API key.
+**Is there an official Pixieset MCP server or ChatGPT app?**
 
-**Is there a way to use Claude with Pixieset?**
+No. Pixieset's own AI culls and edits in its Photo Editor. Cotlet is an unofficial MCP server for the ChatGPT and Claude apps and any MCP client.
 
-Yes. In Claude Code run the one-line `claude mcp add` command above; in the Claude app add `https://cotlet.dev/mcp/v1` as a custom connector. Claude then works in your own Pixieset account.
+**Can AI give me my client's Pixieset favorites as a filename list for Lightroom?**
 
-**Is there a Pixieset MCP server?**
+Yes. It reads the favorites in the gallery and gives you the file names, ready to paste into the search of Lightroom Classic, Lightroom or Capture One.
 
-Pixieset's Apps & Plugins page lists no ChatGPT or Claude integration. Cotlet.dev is a hosted MCP server that works in Pixieset for you, 24/7, with Claude, ChatGPT, Cursor, Codex, n8n, Make and Zapier.
+**Can AI upload photos to a password-protected gallery and email the client the link?**
+
+Yes. It creates the gallery, uploads the folder, sets the password and drafts the email. It sends after your OK.
+
+**Can AI chase unpaid Pixieset invoices?**
+
+It lists unpaid and partly paid invoices and drafts a reminder for each. Nothing goes out until you say yes.
+
+**Can AI email clients before their galleries expire?**
+
+Yes. It lists galleries that expire soon and drafts an email to each client, sent after your OK.
+
+**How do I get new Studio Manager inquiries into Google Sheets or Gmail?**
+
+Build a `new-inquiries` endpoint with Cotlet and call it from Google Sheets, Zapier or Make on a schedule.
+
+**How do I export payments from Pixieset for my accountant?**
+
+Ask your AI for a month's invoices and payments, or build a `payments-for-month` endpoint and call it from Google Sheets each month.
+
+**How do I create galleries in bulk for mini sessions or school shoots?**
+
+Give your AI the list of families and folders, and it creates one gallery per family and uploads the photos.
+
+**How do I export all my galleries when I leave Pixieset?**
+
+Your AI downloads each gallery your login can open into its own folder, so you keep everything when you move.
 
 ## Find it on
 
-- [Pixieset on Cotlet.dev](https://cotlet.dev/integrations/pixieset-api-mcp-server?utm_source=github&utm_medium=readme&utm_campaign=pixieset&utm_content=find)
+- [Pixieset MCP server on Cotlet.dev](https://cotlet.dev/integrations/pixieset-api-mcp-server?utm_source=github&utm_medium=readme&utm_campaign=pixieset&utm_content=find)
+- [Pixieset API with Cotlet](https://cotlet.dev/integrations/api/pixieset?utm_source=github&utm_medium=readme&utm_campaign=pixieset&utm_content=find)
+- [Does Pixieset have an API or MCP server?](https://cotlet.dev/api-mcp-status/pixieset?utm_source=github&utm_medium=readme&utm_campaign=pixieset&utm_content=find)
 - [PyPI package pixieset-mcp](https://pypi.org/project/pixieset-mcp/)
-- [Odel](https://odel.app/modules/cotlet/pixieset)
-- [mcpbeat](https://mcpbeat.com/mcp-servers/cotlet/pixieset/)
-- [Step-by-step guide (PDF) on Internet Archive](https://archive.org/details/cotlet-connect-pixieset-to-ai-agents-guide)
 
-## Also works with
+## More photography apps on Cotlet
 
-- [Mangomint MCP](https://github.com/cotlet-connect/mangomint-mcp)
-- [Wanderlog MCP](https://github.com/cotlet-connect/wanderlog-mcp)
-- [SmugMug MCP](https://github.com/cotlet-connect/smugmug-mcp)
-- [Garmin Connect MCP](https://github.com/cotlet-connect/garmin-mcp)
-- [Housecall Pro MCP](https://github.com/cotlet-connect/housecall-pro-mcp)
-- [Medium MCP](https://github.com/cotlet-connect/medium-mcp)
-- [Crexi MCP](https://github.com/cotlet-connect/crexi-mcp)
-- [DistroKid MCP](https://github.com/cotlet-connect/distrokid-mcp)
-- [LinkedIn MCP](https://github.com/cotlet-connect/linkedin-mcp)
-- [EstimateOne MCP](https://github.com/cotlet-connect/estimateone-mcp)
-- [Google Search Console MCP](https://github.com/cotlet-connect/google-search-console-mcp)
-- [Lichess MCP](https://github.com/cotlet-connect/lichess-mcp)
-- [Strava MCP](https://github.com/cotlet-connect/strava-mcp)
-- [StreamElements MCP](https://github.com/cotlet-connect/streamelements-mcp)
-- [Meetup MCP](https://github.com/cotlet-connect/meetup-mcp)
-- [AccuRanker MCP](https://github.com/cotlet-connect/accuranker-mcp)
-- [GetYourGuide MCP](https://github.com/cotlet-connect/getyourguide-mcp)
-- [Idealista MCP](https://github.com/cotlet-connect/idealista-mcp)
-- [Riverside MCP](https://github.com/cotlet-connect/riverside-mcp)
-- [Udemy MCP](https://github.com/cotlet-connect/udemy-mcp)
-- [Faire MCP](https://github.com/cotlet-connect/faire-mcp)
-- [Teachable MCP](https://github.com/cotlet-connect/teachable-mcp)
-- [Vagaro MCP](https://github.com/cotlet-connect/vagaro-mcp)
-- [Buildertrend MCP](https://github.com/cotlet-connect/buildertrend-mcp)
-- [Zoopla MCP](https://github.com/cotlet-connect/zoopla-mcp)
-- [Dribbble MCP](https://github.com/cotlet-connect/dribbble-mcp)
-- [Hostelworld MCP](https://github.com/cotlet-connect/hostelworld-mcp)
-- [Mashvisor MCP](https://github.com/cotlet-connect/mashvisor-mcp)
-- [Rent Manager MCP](https://github.com/cotlet-connect/rent-manager-mcp)
-- [ThriveCart MCP](https://github.com/cotlet-connect/thrivecart-mcp)
-- [Fresha MCP](https://github.com/cotlet-connect/fresha-mcp)
-- [Booksy MCP](https://github.com/cotlet-connect/booksy-mcp)
-- [BookingKoala MCP](https://github.com/cotlet-connect/bookingkoala-mcp)
-- [Milanote MCP](https://github.com/cotlet-connect/milanote-mcp)
-- [Partiful MCP](https://github.com/cotlet-connect/partiful-mcp)
-- [Contractor Foreman MCP](https://github.com/cotlet-connect/contractor-foreman-mcp)
-- [GlossGenius MCP](https://github.com/cotlet-connect/glossgenius-mcp)
-- [ZenMaid MCP](https://github.com/cotlet-connect/zenmaid-mcp)
-- [AroFlo MCP](https://github.com/cotlet-connect/aroflo-mcp)
-- [Simpro MCP](https://github.com/cotlet-connect/simpro-mcp)
-- [Workiz MCP](https://github.com/cotlet-connect/workiz-mcp)
-- [Kickserv MCP](https://github.com/cotlet-connect/kickserv-mcp)
-- [Service Autopilot MCP](https://github.com/cotlet-connect/service-autopilot-mcp)
-- [Boulevard MCP](https://github.com/cotlet-connect/boulevard-mcp)
-- [Mindbody MCP](https://github.com/cotlet-connect/mindbody-mcp)
-- [Meevo MCP](https://github.com/cotlet-connect/meevo-mcp)
-- [DaySmart MCP](https://github.com/cotlet-connect/daysmart-mcp)
-- [Acuity Scheduling MCP](https://github.com/cotlet-connect/acuity-scheduling-mcp)
-- [Jane App MCP](https://github.com/cotlet-connect/jane-app-mcp)
-- [FieldEdge MCP](https://github.com/cotlet-connect/fieldedge-mcp)
-- [Phorest MCP](https://github.com/cotlet-connect/phorest-mcp)
-- [DINGG MCP](https://github.com/cotlet-connect/dingg-mcp)
-- [Invoice Simple MCP](https://github.com/cotlet-connect/invoice-simple-mcp)
 - [PhotoShelter MCP](https://github.com/cotlet-connect/photoshelter-mcp)
-- [RazorSync MCP](https://github.com/cotlet-connect/razorsync-mcp)
 - [ShootProof MCP](https://github.com/cotlet-connect/shootproof-mcp)
-- [Invoice2go MCP](https://github.com/cotlet-connect/invoice2go-mcp)
-- [Appointy MCP](https://github.com/cotlet-connect/appointy-mcp)
-- [Contractor+ MCP](https://github.com/cotlet-connect/contractor-plus-mcp)
-- [Petpooja MCP](https://github.com/cotlet-connect/petpooja-mcp)
-- [Teachers Pay Teachers MCP](https://github.com/cotlet-connect/teachers-pay-teachers-mcp)
-- [Bloom MCP](https://github.com/cotlet-connect/bloom-mcp)
-- [AestheticsPro MCP](https://github.com/cotlet-connect/aestheticspro-mcp)
-- [Club OS MCP](https://github.com/cotlet-connect/club-os-mcp)
-- [EZ Lawn Biller MCP](https://github.com/cotlet-connect/ez-lawn-biller-mcp)
-- [Eversports Studio Manager MCP](https://github.com/cotlet-connect/eversports-studio-manager-mcp)
-- [Exercise.com MCP](https://github.com/cotlet-connect/exercise-com-mcp)
-- [Gymdesk MCP](https://github.com/cotlet-connect/gymdesk-mcp)
-- [Iris Works MCP](https://github.com/cotlet-connect/iris-works-mcp)
-- [CoachingPortal MCP](https://github.com/cotlet-connect/coachingportal-mcp)
-- [CrewNest MCP](https://github.com/cotlet-connect/crewnest-mcp)
-- [Paired Plus MCP](https://github.com/cotlet-connect/paired-plus-mcp)
-- [ClubReady MCP](https://github.com/cotlet-connect/clubready-mcp)
-- [Joist MCP](https://github.com/cotlet-connect/joist-mcp)
-- [Trainerize MCP](https://github.com/cotlet-connect/trainerize-mcp)
-- [All apps connected through Cotlet.dev](https://github.com/cotlet-connect)
-
----
-
-More: https://cotlet.dev/integrations/pixieset-api-mcp-server?utm_source=github&utm_medium=readme&utm_campaign=pixieset
-
-Start free: https://cotlet.dev/signup?app=pixieset&utm_source=github&utm_medium=readme&utm_campaign=pixieset
+- [Pic-Time MCP](https://github.com/cotlet-connect/pic-time-mcp)
+- [Cloudspot MCP](https://github.com/cotlet-connect/cloudspot-mcp)
+- [SmugMug MCP](https://github.com/cotlet-connect/smugmug-mcp)
