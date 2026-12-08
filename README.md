@@ -153,19 +153,19 @@ As an API endpoint: Yes. Save the activity check as an endpoint in Cotlet and ca
 
 #### How do I create and share hundreds of galleries in Pixieset in bulk, for mini sessions or school shoots?
 
-Partly. Pixieset can bulk create collections from folders and bulk share them from a folder. With Cotlet, your agent runs those screens for you in your signed-in account and sets the same options on each gallery. Nothing is shared until you say yes.
+Yes. Pixieset can bulk create collections from folders and bulk share them from a folder. With Cotlet, your agent runs those screens for you in your signed-in account, sets the same options on each gallery and shares them with the clients. Nothing is shared until you say yes. After that it does the whole batch itself.
 
 Ask your agent: "Create one Pixieset gallery per folder in my Spring minis folder, apply the same settings to each and show me the list before sharing."
 
 #### How do I automate uploading finished photos to a password-protected Pixieset gallery and emailing the client the link?
 
-Partly. Pixieset's Lightroom Classic plugin uploads photos from Lightroom. With Cotlet, your agent can create the gallery in your Pixieset account, set the password, upload the files from a folder and draft the email with the link. Nothing is sent until you say yes.
+Yes. Pixieset's Lightroom Classic plugin uploads photos from Lightroom. With Cotlet, your agent creates the gallery in your Pixieset account, sets the password, uploads the files from a folder you give it and emails the client the link. Nothing is sent until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "Create a Pixieset gallery for the Lee family, set a password, upload the photos from this folder and draft the email with the link."
 
 #### How do I let a client download the included Pixieset photos for free and pay for the extras?
 
-Partly. Pixieset's Download settings per collection control who can download, with PINs and limits. With Cotlet, your agent checks and applies those settings across your galleries, so each client gets the included photos and the rest stay behind your store. Nothing changes until you say yes.
+Yes. Pixieset's Download settings per collection control who can download, with PINs and limits. With Cotlet, an automation applies those settings to each new gallery in the cloud, so each client gets the included photos and the rest stay behind your store. Nothing is changed until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "Check the download settings on my last 20 Pixieset galleries and list the ones that allow downloads without a limit or a PIN."
 
@@ -209,7 +209,7 @@ As an API endpoint: Yes. Save the payments read as an endpoint in Cotlet and cal
 
 #### How do I set print store markup, labs and the sales-tax report once and stop checking each Pixieset order by hand?
 
-Partly. Pixieset's Store has automatic fulfillment, automated sales tax and a tax report on its own. With Cotlet, your agent opens the Store in your account, reads the markup, lab and tax settings and the report and lists the orders that look off. Nothing changes until you say yes.
+Yes. Pixieset's Store has automatic fulfillment, sales tax and a tax report on its own. With Cotlet, your agent sets the markup, lab and tax options, then checks new orders every day and flags the ones that look off. Nothing is changed until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "Open my Pixieset Store, read the markup and lab settings and last month's tax report, and list any order that looks wrong."
 
@@ -233,7 +233,7 @@ As an API endpoint: Yes. Save the inquiry and open dates read as an endpoint in 
 
 #### Can an AI agent send my prep, reminder and follow-up emails at the right stage of each Pixieset project?
 
-Partly. Pixieset has custom email templates and quote automations on its own, and no general workflow engine was found. With Cotlet, your agent checks each project's stage and drafts the right email from your templates. Nothing is sent until you say yes.
+Yes. Pixieset has custom email templates and quote automations on its own, and no general workflow engine was found. With Cotlet, an automation checks each project's stage every day in the cloud and sends the right email from your templates. Nothing is sent until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "Check each active Pixieset project, say which stage it is in and draft the matching prep or follow-up email from my templates."
 
@@ -251,7 +251,7 @@ As an API endpoint: Yes. Save the new contacts read as an endpoint in Cotlet and
 
 #### How do I make my Google or Outlook calendar block Pixieset booking slots, not only the other way round?
 
-Partly. Pixieset's Calendar Sync sends confirmed sessions to Google Calendar, one way. With Cotlet, your agent reads the busy times in your Google or Outlook calendar and lists the Pixieset slots to close. Nothing changes until you say yes.
+Yes. Pixieset's Calendar Sync sends confirmed sessions to Google Calendar, one way. With Cotlet, an automation reads the busy times in your Google or Outlook calendar every hour, signed in in the same Cloud Browser, and closes the matching Pixieset slots. Nothing is closed until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "Read next week's busy times in my Google Calendar and list the Pixieset booking slots that clash with them."
 
@@ -267,7 +267,7 @@ Ask your agent: "Download every gallery in my Pixieset account one by one into s
 
 #### How do I import clients and projects from HoneyBook or 17hats into Pixieset Studio Manager, including contracts?
 
-Partly. Pixieset imports contacts from a CSV file in Studio Manager. With Cotlet, your agent reads clients and projects in HoneyBook or 17hats and adds them to Pixieset one by one, so you do not retype them. Nothing is created until you say yes.
+Partly. Pixieset imports contacts from a CSV file in Studio Manager. With Cotlet, your agent reads clients and projects in HoneyBook or 17hats and adds them to Pixieset, so you do not retype them. Signed contracts are not moved as signed documents. Nothing is created until you say yes. After that it adds all of them itself.
 
 Ask your agent: "Read my active clients and projects in HoneyBook and add each one to Pixieset Studio Manager as a contact. Show me the first five first."
 
